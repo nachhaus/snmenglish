@@ -14,6 +14,15 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="naver-site-verification" content="436c1587ec9f06a7808c0e9b1064c7e391c1d374" />
   <meta name="description" content="소수정예 관리와 독자 시스템으로 흔들림 없는 결과를 만드는 SNM English 공식 웹사이트. 교육 철학, 커리큘럼, 시간표 확인 및 상담 예약." />
+  <link rel="canonical" href="https://www.snmenglish.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SNM English" />
+  <meta property="og:title" content="SNM English" />
+  <meta property="og:description" content="단단한 관리, 흔들림 없는 결과" />
+  <meta property="og:url" content="https://www.snmenglish.com/" />
+  <meta property="og:image" content="https://www.snmenglish.com/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <style>
     :root {
@@ -103,10 +112,11 @@
     .hero-content { position: relative; z-index: 2; will-change: transform; }
     /* 패럴랙스 타겟들은 CSS transition 제거 (Jittering 방지) */
     .hero-illustration { 
-      position: absolute; bottom: 0; left: 50%; width: min(520px, 82vw); 
-      transform-origin: bottom center; will-change: transform; z-index: 0; 
+      position: absolute; top: calc(50% + 150px); left: 50%; width: min(520px, 82vw); 
+      transform-origin: bottom center; will-change: transform; z-index: 0; max-width: none; 
       /* transform 적용 시 부드럽게 초기 진입용 애니메이션만 허용, 이후 JS 제어 */
     }
+    @media (max-width: 639px) { .hero-illustration { top: calc(50% + 190px); } }
     .hero-slogan { font-size: clamp(42px, 6vw, 72px); font-weight: 900; letter-spacing: -.03em; line-height: 1.15; text-shadow: 0 1px 0 rgba(0,0,0,.18), 0 8px 24px rgba(0,0,0,.3); margin-bottom: 16px; }
     .hero-subtext { font-size: clamp(16px, 2vw, 19px); opacity: .95; margin: 0 auto 36px; max-width: 540px; font-weight: 400; text-shadow: 0 1px 2px rgba(0,0,0,.28); letter-spacing: -0.01em; }
     .wave-bg { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; pointer-events: none; z-index: 0; opacity: .85; will-change: transform; }
@@ -188,53 +198,30 @@
       .edu-grid { grid-template-rows: 1fr 1fr 1fr; gap: 14px; }
     }
 
-    /* TIMETABLE — Desktop */
-    .timetable-columns { display: grid; grid-template-columns: 72px repeat(6, minmax(160px, 1fr)); gap: 8px; min-width: 1080px; }
-    .timetable-hours { display: grid; grid-template-rows: repeat(18, 28px); grid-auto-rows: 28px; }
-    .time-label { display: flex; align-items: center; justify-content: flex-end; padding-right: 12px; font-size: 12px; font-weight: 600; color: #94a3b8; position: sticky; left: 0; background: #fff; z-index: 2; }
-    
-    /* 프로덕트 레벨 호버링 렌더링 최적화 */
-    .class-block { 
-      display: flex; align-items: center; justify-content: center; text-align: center; 
-      border-radius: 10px; padding: 8px 4px; font-weight: 700; font-size: 13px; 
-      border: 1px solid var(--border); 
-      transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), box-shadow 300ms ease, border-color 300ms ease; 
-      will-change: transform, box-shadow; 
-      cursor: default; 
-    }
-    .class-block:hover { 
-      transform: translateY(-3px); /* scale 대신 Y축 이동으로 픽셀 뭉개짐 방지 */
-      box-shadow: 0 12px 24px rgba(15,23,42,0.06); 
-      border-color: #a5b4fc; /* 은은한 보더 컬러 전환 */
-      z-index: 10; position: relative; 
-    }
-    .c-elem { background: #eef2ff; color: #243ea3; border-color: #dbe4ff; }
-    .c-mid { background: #ecfeff; color: #0e7490; border-color: #bae6fd; }
-    .c-high { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
-    .c-clinic { background: #f8fafc; color: #475569; border-color: #e2e8f0; }
-
-    /* TIMETABLE — Mobile */
-    .ttm-wrap { display: flex; border: 1px solid var(--border); border-radius: 14px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.02); position: relative; }
-    .ttm-time-rail { width: 60px; border-right: 1px solid var(--border); background: #fafafa; border-radius: 14px 0 0 14px; }
-    .ttm-time { height: 26px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 11px; font-weight: 600; color: #94a3b8; }
-    .ttm-time.head { height: 36px; font-weight: 800; color: #334155; border-bottom: 1px solid var(--border); font-size: 12px; justify-content: center; padding: 0; }
-    .ttm-scroller { overflow-x: auto; scroll-snap-type: x mandatory; flex: 1; padding-bottom: 8px; }
-    .ttm-days { display: flex; padding-right: 12px; }
-    .ttm-day { flex: 0 0 180px; scroll-snap-align: start; border-left: 1px solid var(--border); }
-    .ttm-day:first-child { border-left: none; }
-    .ttm-dayhead { position: sticky; top: 0; background: #fff; text-align: center; font-weight: 800; height: 36px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); z-index: 1; font-size: 14px; color: #1e293b; }
-    .ttm-col { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(18, 26px); gap: 4px; padding: 6px; }
-    .ttm-class { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 12px; padding: 4px; border-radius: 8px; border: 1px solid var(--border); line-height: 1.3; grid-column: 1; }
-    .ttm-class[data-lane="2"] { grid-column: 2; }
-    .ttm-class b { font-weight: 800; letter-spacing: -0.02em; }
-    .ttm-class small { display: block; font-size: 10px; color: #64748b; margin-top: 2px; }
-    .mobile-scroll-hint { text-align: center; font-size: 12px; color: #64748b; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; }
+    /* TIMETABLE (데이터는 아래 script 의 CLASSES 한 곳) */
+    .tt { --hour: 64px; --rail: 56px; --head: 44px; background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; box-shadow: 0 8px 30px rgba(15,23,42,.03); }
+    .tt-grid { display: grid; grid-template-columns: var(--rail) repeat(7, minmax(136px, 1fr)); }
+    .tt-rail { position: sticky; left: 0; z-index: 3; background: #fff; }
+    .tt-head { height: var(--head); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #1e293b; border-bottom: 1px solid var(--border); }
+    .tt-head.weekend { color: var(--brand); }
+    .tt-body { position: relative; height: calc(var(--hour) * 7 + 16px); background-image: linear-gradient(to bottom, #f1f5f9 1px, transparent 1px); background-size: 100% var(--hour); background-position: 0 8px; }
+    .tt-rail .tt-body { background-image: none; }
+    .tt-hour { position: absolute; right: 10px; transform: translateY(-50%); font-size: 12px; font-weight: 600; color: #94a3b8; }
+    .tt-block { position: absolute; padding: 0 3px 3px; }
+    .tt-block > div { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px solid; border-radius: 10px; line-height: 1.35; }
+    .tt-block b { font-size: 14px; font-weight: 800; letter-spacing: -.02em; }
+    .tt-block small { font-size: 11.5px; font-weight: 600; opacity: .85; letter-spacing: -.02em; }
+    .c-elem { background: #eef2ff; color: #243ea3; border-color: #dbe4ff !important; }
+    .c-mid { background: #ecfeff; color: #0e7490; border-color: #bae6fd !important; }
+    .c-high { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff !important; }
+    .c-clinic { background: #f8fafc; color: #475569; border-color: #e2e8f0 !important; }
+    @media (max-width: 1023px) { .tt { --hour: 58px; --rail: 46px; } .tt-grid { grid-template-columns: var(--rail) repeat(7, 142px); } .tt-hour { right: 6px; font-size: 11px; } .tt-block small { font-size: 11px; } }
 
     /* CLASS INFO */
     .ci-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; transition: transform 400ms var(--curve), box-shadow 400ms var(--curve); will-change: transform; }
     .ci-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(15,23,42,.06); border-color: #cbd5e1; }
     .ci-title { font-size: 20px; font-weight: 900; margin-bottom: 16px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; letter-spacing: -0.02em; }
-    .ci-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed #f1f5f9; }
+    .ci-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #f1f5f9; }
     .ci-row:last-child { border-bottom: none; }
 
     /* Lightbox */
@@ -263,7 +250,7 @@
           <a href="#classes" class="text-slate-600 hover:text-[var(--brand)] transition-colors">수업 안내</a>
           <a href="#systems" class="text-slate-600 hover:text-[var(--brand)] transition-colors">관리 시스템</a>
         </nav>
-        <a href="https://hw.snmenglish.com" target="_blank" rel="noopener" class="btn-hw md:ml-8" aria-label="숙제관리자 — 재원생 전용">
+        <a href="https://hw.snmenglish.com" target="_blank" rel="noopener" class="btn-hw md:ml-8" aria-label="숙제 페이지 (재원생 전용)">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           <span class="hidden md:inline">HW Manager</span><span class="md:hidden">HW</span>
         </a>
@@ -289,11 +276,11 @@
         <h1 class="hero-slogan scroll-animate">단단한 관리,<br/>흔들림 없는 결과</h1>
         <p class="hero-subtext scroll-animate" style="transition-delay: 100ms;">SNM English만의 <strong>소수정예 관리</strong>와 <strong>독자 시스템</strong>이 결과로 증명합니다.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center scroll-animate" style="transition-delay: 200ms;">
-          <a href="https://blog.naver.com/snm_english" target="_blank" class="btn btn-outline">학원 블로그</a>
+          <a href="https://blog.naver.com/snm_english" target="_blank" rel="noopener" class="btn btn-outline">학원 블로그</a>
           <a href="#contact" class="btn btn-primary">상담 예약</a>
         </div>
       </div>
-      <img src="/img/O1LCJng.png" alt="성장 그래프 일러스트" id="hero-img" class="hero-illustration" style="opacity:0; transform:translate3d(-50%, 40px, 0); transition: opacity 800ms ease, transform 800ms ease;" loading="eager"/>
+      <img src="/img/O1LCJng.png" alt="" id="hero-img" class="hero-illustration" style="opacity:0; transform:translate3d(-50%, 40px, 0); transition: opacity 800ms ease, transform 800ms ease;" loading="eager"/>
       <div id="hero-wave" class="wave-bg" style="transform:translate3d(0,0,0);">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#1c29c0" fill-opacity="0.40" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,138.7C672,128,768,160,864,186.7C960,213,1056,235,1152,218.7C1248,203,1344,149,1392,122.7L1440,96L1440,320L0,320Z"/></svg>
       </div>
@@ -314,14 +301,14 @@
               <p class="edu-note">개인별 성장에 집중하는 운영 원칙</p>
               <div class="edu-grid">
                 <div class="edu-item"><h4>소수정예 집중 관리</h4><p class="text-slate-600 text-[14px]">정례 피드백과 밀착 점검으로 <b>학습 밀도</b>를 높입니다.</p></div>
-                <div class="edu-item"><h4>단단한 커리큘럼</h4><p class="text-slate-600 text-[14px]">듣기·독해·문법·어휘의 <b>균형</b>과 단계별 완성.</p></div>
+                <div class="edu-item"><h4>단단한 커리큘럼</h4><p class="text-slate-600 text-[14px]">듣기, 독해, 문법, 어휘의 <b>균형</b>과 단계별 완성.</p></div>
                 <div class="edu-item"><h4>데이터 기반 관리</h4><p class="text-slate-600 text-[14px]">누적 지표로 학습 <b>경로</b>를 정밀 조정합니다.</p></div>
               </div>
             </article>
 
             <article class="edu-card wm wm-curric scroll-animate stagger-item">
               <div class="edu-head"><span class="edu-eyebrow">Curriculum</span><h3>커리큘럼</h3></div>
-              <p class="edu-note">학년·난이도별로 누적 가능한 구조</p>
+              <p class="edu-note">학년과 난이도별로 누적 가능한 구조</p>
               <div class="edu-grid">
                 <div class="edu-item"><h4>초등</h4><p class="text-slate-600 text-[14px]">기초 문장력, 필수 어휘, 듣기 패턴</p></div>
                 <div class="edu-item"><h4>중등</h4><p class="text-slate-600 text-[14px]">독해 구조, 문법 체계, 내신 루틴</p></div>
@@ -346,7 +333,7 @@
     <section id="classes" class="py-24 md:py-32 bg-slate-50">
       <div class="container mx-auto px-6 max-w-7xl">
         <h2 class="section-title scroll-animate">수업 안내</h2>
-        <p class="section-subtitle scroll-animate">주간 시간표와 반편성을 확인하세요.</p>
+        <p class="section-subtitle scroll-animate">2027년 1월 4일부터</p>
 
         <div class="max-w-6xl mx-auto mt-12">
           <div class="border-b border-[var(--border)] mb-10 scroll-animate">
@@ -357,129 +344,22 @@
           </div>
 
           <div id="timetable" class="tab-content active" data-tab-group="classes">
-            <div class="hidden lg:block bg-white p-6 rounded-2xl shadow-[0_8px_30px_rgba(15,23,42,0.03)] border border-[var(--border)] scroll-animate">
-              <div class="p-3 sticky top-[calc(var(--header-h)+12px)] z-20 bg-white/95 backdrop-blur border border-[var(--border)] rounded-xl mb-4">
-                <div class="timetable-columns text-center font-bold text-slate-800">
-                  <div></div><div class="py-1">월</div><div class="py-1">화</div><div class="py-1">수</div><div class="py-1">목</div><div class="py-1">금</div><div class="py-1 text-[var(--brand)]">토</div>
-                </div>
-              </div>
-              <div class="overflow-x-auto pb-4">
-                <div class="timetable-columns relative">
-                  <div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(to bottom, #f1f5f9 1px, transparent 1px); background-size: 100% 56px; opacity: 0.6;"></div>
-                  
-                  <div class="timetable-hours col-span-1">
-                    <div class="time-label" style="grid-row:1">13:00</div><div class="time-label" style="grid-row:3">14:00</div>
-                    <div class="time-label" style="grid-row:5">15:00</div><div class="time-label" style="grid-row:7">16:00</div>
-                    <div class="time-label" style="grid-row:9">17:00</div><div class="time-label" style="grid-row:11">18:00</div>
-                    <div class="time-label" style="grid-row:13">19:00</div><div class="time-label" style="grid-row:15">20:00</div>
-                    <div class="time-label" style="grid-row:17">21:00</div>
-                  </div>
-                  <div class="timetable-hours relative">
-                    <div class="class-block c-mid" style="grid-row:9 / span 4;">중2 C2<br/>17:00–19:00</div>
-                    <div class="class-block c-mid" style="grid-row:14 / span 4;">중1 C2<br/>19:30–21:30</div>
-                  </div>
-                  <div class="timetable-hours relative">
-                    <div class="class-block c-elem w-[48%] absolute left-0" style="grid-row:5 / span 4; height:100%">초6 C1<br/>15:00–17:00</div>
-                    <div class="class-block c-elem w-[48%] absolute right-0" style="grid-row:5 / span 4; height:100%;">초5 C2<br/>15:00–17:00</div>
-                    <div class="class-block c-mid w-[48%] absolute left-0" style="grid-row:9 / span 4; height:100%">중2 C1<br/>17:00–19:00</div>
-                    <div class="class-block c-mid w-[48%] absolute right-0" style="grid-row:9 / span 4; height:100%;">중3 C2<br/>17:00–19:00</div>
-                    <div class="class-block c-high" style="grid-row:14 / span 5;">배명고1 C2<br/>19:30–22:00</div>
-                  </div>
-                  <div class="timetable-hours relative">
-                    <div class="class-block c-mid" style="grid-row:9 / span 4;">중2 C1<br/>17:00–19:00</div>
-                    <div class="class-block c-mid" style="grid-row:14 / span 4;">중1 C2<br/>19:30–21:30</div>
-                    <div class="class-block c-high absolute right-0 w-[48%]" style="grid-row:14 / span 5; height:100%">배명고1 C2<br/>19:30–22:00</div>
-                  </div>
-                  <div class="timetable-hours relative">
-                    <div class="class-block c-elem w-[48%] absolute left-0" style="grid-row:5 / span 4; height:100%">초6 C1<br/>15:00–17:00</div>
-                    <div class="class-block c-elem w-[48%] absolute right-0" style="grid-row:5 / span 4; height:100%;">초5 C2<br/>15:00–17:00</div>
-                    <div class="class-block c-mid w-[48%] absolute left-0" style="grid-row:9 / span 4; height:100%">중3 C1<br/>17:00–19:00</div>
-                    <div class="class-block c-mid w-[48%] absolute right-0" style="grid-row:9 / span 4; height:100%;">중2 C2<br/>17:00–19:00</div>
-                    <div class="class-block c-high" style="grid-row:14 / span 5;">배명고1 C2<br/>19:30–22:00</div>
-                  </div>
-                  <div class="timetable-hours relative">
-                    <div class="class-block c-high" style="grid-row:9 / span 4;">고3 수능 C2<br/>17:00–19:00</div>
-                    <div class="class-block c-high" style="grid-row:13 / span 4;">고3 수능 C1<br/>19:00–21:00</div>
-                    <div class="class-block c-high absolute right-0 w-[48%]" style="grid-row:14 / span 5; height:100%">배명고1 C2<br/>19:30–22:00</div>
-                  </div>
-                  <div class="timetable-hours relative">
-                    <div class="class-block c-clinic" style="grid-row:1 / span 18;">클리닉 · 재시험<br/>13:00–22:00</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="lg:hidden scroll-animate">
-              <div class="ttm-wrap" id="ttm-wrap">
-                <div class="ttm-time-rail" id="ttm-time-rail">
-                  <div class="ttm-time head">시간</div>
-                </div>
-                <div class="ttm-scroller" id="ttm-scroller">
-                  <div class="ttm-days">
-                    <div class="ttm-day"><div class="ttm-dayhead">월</div><div class="ttm-col">
-                      <div class="ttm-class c-mid" style="grid-row:9 / span 4;"><b>중2 C2</b><small>17:00–19:00</small></div>
-                      <div class="ttm-class c-mid" style="grid-row:14 / span 4;"><b>중1 C2</b><small>19:30–21:30</small></div>
-                    </div></div>
-                    <div class="ttm-day"><div class="ttm-dayhead">화</div><div class="ttm-col">
-                      <div class="ttm-class c-elem" style="grid-row:5 / span 4;"><b>초6 C1</b><small>15:00–17:00</small></div>
-                      <div class="ttm-class c-elem" data-lane="2" style="grid-row:5 / span 4;"><b>초5 C2</b><small>15:00–17:00</small></div>
-                      <div class="ttm-class c-mid"  style="grid-row:9 / span 4;"><b>중2 C1</b><small>17:00–19:00</small></div>
-                      <div class="ttm-class c-mid"  data-lane="2" style="grid-row:9 / span 4;"><b>중3 C2</b><small>17:00–19:00</small></div>
-                      <div class="ttm-class c-high" style="grid-row:14 / span 5; grid-column:1 / span 2;"><b>배명고1 C2</b><small>19:30–22:00</small></div>
-                    </div></div>
-                    <div class="ttm-day"><div class="ttm-dayhead">수</div><div class="ttm-col">
-                      <div class="ttm-class c-mid"  style="grid-row:9 / span 4;"><b>중2 C1</b><small>17:00–19:00</small></div>
-                      <div class="ttm-class c-mid"  style="grid-row:14 / span 4;"><b>중1 C2</b><small>19:30–21:30</small></div>
-                      <div class="ttm-class c-high" data-lane="2" style="grid-row:14 / span 5;"><b>배명고1 C2</b><small>19:30–22:00</small></div>
-                    </div></div>
-                    <div class="ttm-day"><div class="ttm-dayhead">목</div><div class="ttm-col">
-                      <div class="ttm-class c-elem" style="grid-row:5 / span 4;"><b>초6 C1</b><small>15:00–17:00</small></div>
-                      <div class="ttm-class c-elem" data-lane="2" style="grid-row:5 / span 4;"><b>초5 C2</b><small>15:00–17:00</small></div>
-                      <div class="ttm-class c-mid"  style="grid-row:9 / span 4;"><b>중3 C1</b><small>17:00–19:00</small></div>
-                      <div class="ttm-class c-mid"  data-lane="2" style="grid-row:9 / span 4;"><b>중2 C2</b><small>17:00–19:00</small></div>
-                      <div class="ttm-class c-high" style="grid-row:14 / span 5; grid-column:1 / span 2;"><b>배명고1 C2</b><small>19:30–22:00</small></div>
-                    </div></div>
-                    <div class="ttm-day"><div class="ttm-dayhead">금</div><div class="ttm-col">
-                      <div class="ttm-class c-high" style="grid-row:9 / span 4;"><b>고3 수능 C2</b><small>17:00–19:00</small></div>
-                      <div class="ttm-class c-high" style="grid-row:13 / span 4;"><b>고3 수능 C1</b><small>19:00–21:00</small></div>
-                      <div class="ttm-class c-high" data-lane="2" style="grid-row:14 / span 5;"><b>배명고1 C2</b><small>19:30–22:00</small></div>
-                    </div></div>
-                    <div class="ttm-day"><div class="ttm-dayhead text-[var(--brand)]">토</div><div class="ttm-col">
-                      <div class="ttm-class c-clinic" style="grid-row:1 / span 18; grid-column:1 / span 2;"><b>클리닉 · 재시험</b><small>13:00–22:00</small></div>
-                    </div></div>
-                  </div>
-                </div>
-              </div>
-              <div class="mobile-scroll-hint">
-                좌우로 밀어서 전체 요일 확인
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </div>
-            </div>
+            <div id="tt" class="tt"></div>
           </div>
 
           <div id="class-info" class="tab-content" data-tab-group="classes">
             <div class="grid lg:grid-cols-3 gap-6">
               <div class="ci-card scroll-animate stagger-item">
                 <h3 class="ci-title text-blue-800">초등부</h3>
-                <div class="ci-row"><span class="font-bold text-slate-800">초6</span><span class="flex items-center gap-2"><span class="chip chip-day">화 · 목</span><span class="chip chip-time">15:00–17:00</span></span></div>
-                <div class="ci-row"><span class="font-bold text-slate-800">초5</span><span class="flex items-center gap-2"><span class="chip chip-day">화 · 목</span><span class="chip chip-time">15:00–17:00</span></span></div>
-                <div class="ci-row"><span class="font-bold text-slate-800">초등 수·금</span><span class="chip chip-status-open">개설 예정</span></div>
+                <div data-level="elem"></div>
               </div>
-
               <div class="ci-card scroll-animate stagger-item">
                 <h3 class="ci-title text-emerald-700">중등부</h3>
-                <div class="ci-row"><span class="font-bold text-slate-800">중3</span><span class="flex items-center gap-2"><span class="chip chip-day">화 · 목</span><span class="chip chip-time">17:00–19:00</span></span></div>
-                <div class="ci-row"><span class="font-bold text-slate-800">중2</span><span class="flex items-center gap-2"><span class="chip chip-day">화 · 목</span><span class="chip chip-time">17:00–19:00</span></span></div>
-                <div class="ci-row"><span class="font-bold text-slate-800">중2</span><span class="chip chip-status-closed">마감</span></div>
-                <div class="ci-row"><span class="font-bold text-slate-800">중1</span><span class="flex items-center gap-2"><span class="chip chip-day">월 · 수</span><span class="chip chip-time">19:30–21:30</span></span></div>
+                <div data-level="mid"></div>
               </div>
-
               <div class="ci-card scroll-animate stagger-item">
                 <h3 class="ci-title text-purple-800">고등부</h3>
-                <div class="ci-row"><span class="font-bold text-slate-800">고3 수능</span><span class="chip chip-status-closed">마감</span></div>
-                <div class="ci-row"><span class="font-bold text-slate-800">배명고 1학년</span><span class="flex items-center gap-2"><span class="chip chip-day">화 · 목</span><span class="chip chip-time">19:30–22:00</span></span></div>
-                <div class="ci-row"><span class="font-bold text-slate-800">배명고 1학년</span><span class="flex items-center gap-2"><span class="chip chip-day">수 · 금</span><span class="chip chip-time">19:30–22:00</span></span></div>
-                <div class="ci-row"><span class="font-bold text-slate-800">잠실여고 1학년</span><span class="chip chip-status-open">개강 예정</span></div>
+                <div data-level="high"></div>
               </div>
             </div>
           </div>
@@ -501,25 +381,25 @@
                 <img class="sys-logo" src="/img/wkcXum1.png" alt="NELT" onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFFFF/111827?text=NELT'"/>
                 <div><h3 class="text-[20px] font-extrabold text-slate-800">NELT</h3><p class="text-sm text-slate-500 font-semibold">데이터 기반의 객관적 평가</p></div>
               </div>
-              <p class="text-[15px] text-slate-600 mb-5">영역별 <b>정밀 진단</b>으로 강·약점을 파악하고, 누적 데이터로 학습 경로를 최적화합니다.</p>
+              <p class="text-[15px] text-slate-600 mb-5">영역별 <b>정밀 진단</b>으로 강점과 약점을 파악하고, 누적 데이터로 학습 경로를 최적화합니다.</p>
               <img src="/img/pVCjKgl.png" alt="NELT 성적표 예시" class="w-full rounded-lg border border-[var(--border)] sys-img" loading="lazy"/>
             </article>
 
             <article class="sys-card scroll-animate stagger-item">
               <div class="sys-head">
-                <img class="sys-logo p-2" src="/img/03VJTJ6.png" alt="Notion" onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFFFF/111827?text=N'"/>
+                <img class="sys-logo p-2" src="/favicon.svg" alt="SNM English"/>
                 <div><h3 class="text-[20px] font-extrabold text-slate-800">개인별 과제관리</h3><p class="text-sm text-slate-500 font-semibold">체계적인 학습 이력</p></div>
               </div>
-              <p class="text-[15px] text-slate-600 mb-5">과제·자료·성취도를 Notion에 기록해 <b>학생/학부모와 공유</b>. 진도는 데이터로 조정합니다.</p>
-              <img src="/img/rYeumKm.png" alt="Notion 보드" class="w-full rounded-lg border border-[var(--border)] sys-img" loading="lazy"/>
+              <p class="text-[15px] text-slate-600 mb-5">과제와 제출, 확인 결과를 <b>학원 전용 숙제 페이지</b>에 기록합니다. 진도는 데이터로 조정합니다.</p>
+              <img src="/img/hw-manager.png" alt="숙제 페이지 화면 예시" class="w-full rounded-lg border border-[var(--border)] sys-img" loading="lazy"/>
             </article>
 
             <article class="sys-card scroll-animate stagger-item">
               <div class="sys-head">
                 <img class="sys-logo" src="/img/gvsWG74.png" alt="Classcard" onerror="this.onerror=null;this.src='https://placehold.co/96x96/FFFFFF/111827?text=C'"/>
-                <div><h3 class="text-[20px] font-extrabold text-slate-800">클래스카드</h3><p class="text-sm text-slate-500 font-semibold">드릴·테스트·오답 누적</p></div>
+                <div><h3 class="text-[20px] font-extrabold text-slate-800">클래스카드</h3><p class="text-sm text-slate-500 font-semibold">드릴, 테스트, 오답 누적</p></div>
               </div>
-              <p class="text-[15px] text-slate-600 mb-5">단어·문장·듣기 등 다양한 드릴로 <b>체화</b>. 실시간 현황으로 완전학습을 이끕니다.</p>
+              <p class="text-[15px] text-slate-600 mb-5">단어, 문장, 듣기 등 다양한 드릴로 <b>체화</b>. 실시간 현황으로 완전학습을 이끕니다.</p>
               <div class="sys-img-grid">
                 <img class="sys-img" src="/img/C1ARgJy.png" alt="단어 학습" loading="lazy"/>
                 <img class="sys-img" src="/img/FgEiqq7.png" alt="문장 학습" loading="lazy"/>
@@ -537,7 +417,7 @@
         <h2 class="section-title scroll-animate">최근 소식</h2>
         <div id="news-grid" class="news-grid mt-12"></div>
         <div class="text-center mt-10">
-          <a href="https://blog.naver.com/snm_english" target="_blank" class="inline-flex items-center gap-1 text-[15px] font-bold text-[var(--brand)] hover:underline underline-offset-4">블로그 전체 보기 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+          <a href="https://blog.naver.com/snm_english" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[15px] font-bold text-[var(--brand)] hover:underline underline-offset-4">블로그 전체 보기 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
         </div>
       </div>
     </section>
@@ -579,9 +459,10 @@
                 <span class="bg-blue-100 text-blue-800 text-xs font-extrabold px-3 py-1.5 rounded-md">송파역 3번출구</span>
               </div>
               <p class="font-semibold text-[16px] leading-relaxed">서울특별시 송파구 송파대로 345,<br>헬리오시티 상가B동 2층</p>
+              <p class="mt-2 text-[15px] text-slate-500 font-medium">운영 시간 15:00-22:00</p>
               <div class="mt-5 pt-5 border-t border-slate-100 flex items-center justify-between">
                 <a href="tel:0264026768" class="font-extrabold text-xl text-slate-800 hover:text-[var(--brand)] transition-colors">02 6402 6768</a>
-                <a href="https://blog.naver.com/snm_english" target="_blank" class="text-[15px] font-bold text-[var(--brand)] flex items-center gap-1 hover:underline underline-offset-4">블로그 방문 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+                <a href="https://blog.naver.com/snm_english" target="_blank" rel="noopener" class="text-[15px] font-bold text-[var(--brand)] flex items-center gap-1 hover:underline underline-offset-4">블로그 방문 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
               </div>
             </div>
           </div>
@@ -727,20 +608,63 @@
         back.style.transform = show ? 'translateY(0)' : 'translateY(20px)';
       }, {passive: true});
 
-      /* Build Mobile Time Rail Labels (13:00 ~ 21:30) */
-      const buildTime = () => {
-        const rail = document.getElementById('ttm-time-rail'); 
-        if(!rail) return;
-        for(let i = 0; i < 18; i++){
-          const h = 13 + Math.floor(i / 2); 
-          const m = i % 2 === 0 ? '00' : '30';
-          const el = document.createElement('div'); 
-          el.className = 'ttm-time'; 
-          el.textContent = `${String(h).padStart(2, '0')}:${m}`;
-          rail.appendChild(el);
-        }
+      /* 시간표와 반편성: 바꿀 때는 CLASSES 만 고치면 두 화면이 같이 바뀜
+         pre: true 는 3/1 전까지 이름 앞에 '예비'가 붙음. 같은 시간대는 위에 적은 반이 왼쪽 */
+      const CLASSES = [
+        { name: '초6',   level: 'elem', pre: true, times: [['화', '15:00', '17:00'], ['목', '15:00', '17:00']] },
+        { name: '초등반', level: 'elem', times: [['화', '15:00', '17:00'], ['목', '15:00', '17:00']] },
+        { name: '초등반', level: 'elem', days: '월, 수', note: '개설 예정' },
+        { name: '중1',   level: 'mid', pre: true, times: [['월', '17:00', '19:00'], ['수', '17:00', '19:00']] },
+        { name: '중1',   level: 'mid', pre: true, times: [['화', '17:00', '19:00'], ['목', '17:00', '19:00']] },
+        { name: '중2',   level: 'mid', pre: true, times: [['화', '17:00', '19:00'], ['목', '17:00', '19:00']] },
+        { name: '중3',   level: 'mid', pre: true, times: [['월', '19:30', '21:30'], ['수', '19:30', '21:30']] },
+        { name: '중3',   level: 'mid', pre: true, times: [['수', '17:00', '19:00'], ['금', '17:00', '19:00']] },
+        { name: '고1',   level: 'high', pre: true, times: [['화', '19:30', '22:00'], ['목', '19:30', '22:00']] },
+        { name: '고1',   level: 'high', pre: true, times: [['금', '19:30', '22:00'], ['일', '15:30', '18:00']] },
+        { name: '잠실여고, 가락고2', level: 'high', times: [['수', '19:30', '22:00'], ['토', '15:00', '17:30']] },
+        { name: '배명고3', level: 'high', times: [['화', '19:30', '22:00'], ['목', '19:30', '22:00']] },
+        { name: '수능반', level: 'high', times: [['일', '18:00', '22:00']] },
+        { name: '재시험, 보충', level: 'clinic', times: [['금', '16:00', '17:00', '16:00부터']] },
+      ];
+      const NEW_GRADE = new Date('2027-03-01T00:00:00+09:00');
+      const OPEN = 15, CLOSE = 22;
+      const label = c => (c.pre && Date.now() < NEW_GRADE ? '예비' : '') + c.name;
+      const toHour = t => { const [h, m] = t.split(':'); return +h + m / 60; };
+
+      const renderTimetable = () => {
+        const y = h => `calc(var(--hour) * ${h - OPEN} + 8px)`;
+        const hours = Array.from({ length: CLOSE - OPEN + 1 }, (_, i) => OPEN + i);
+        const rail = `<div class="tt-rail"><div class="tt-head"></div><div class="tt-body">${
+          hours.map(h => `<span class="tt-hour" style="top:${y(h)}">${h}:00</span>`).join('')}</div></div>`;
+        const days = ['월', '화', '수', '목', '금', '토', '일'].map(day => {
+          const items = CLASSES.flatMap(c => (c.times || []).filter(t => t[0] === day)
+            .map(t => ({ c, s: toHour(t[1]), e: toHour(t[2]), text: t[3] || `${t[1]}-${t[2]}` })));
+          const blocks = items.map(it => {
+            const group = items.filter(o => o.s < it.e && it.s < o.e);
+            const w = 100 / group.length;
+            return `<div class="tt-block" style="top:${y(it.s)};height:calc(var(--hour) * ${it.e - it.s});left:${group.indexOf(it) * w}%;width:${w}%">
+              <div class="c-${it.c.level}"><b>${label(it.c)}</b><small>${it.text}</small></div></div>`;
+          }).join('');
+          return `<div><div class="tt-head${'토일'.includes(day) ? ' weekend' : ''}">${day}</div><div class="tt-body">${blocks}</div></div>`;
+        }).join('');
+        document.getElementById('tt').innerHTML = `<div class="tt-grid">${rail}${days}</div>`;
       };
-      buildTime();
+
+      const renderClassInfo = () => {
+        const chips = c => {
+          if (c.note) return `<span class="flex items-center gap-2"><span class="chip chip-day">${c.days}</span><span class="chip chip-status-open">${c.note}</span></span>`;
+          const byTime = {};
+          c.times.forEach(([d, s, e]) => (byTime[`${s}-${e}`] ||= []).push(d));
+          return `<span class="flex flex-col items-end gap-1.5">${Object.entries(byTime).map(([t, d]) =>
+            `<span class="flex items-center gap-2"><span class="chip chip-day">${d.join(', ')}</span><span class="chip chip-time">${t}</span></span>`).join('')}</span>`;
+        };
+        document.querySelectorAll('[data-level]').forEach(box => {
+          box.innerHTML = CLASSES.filter(c => c.level === box.dataset.level)
+            .map(c => `<div class="ci-row"><span class="font-bold text-slate-800">${label(c)}</span>${chips(c)}</div>`).join('');
+        });
+      };
+      renderTimetable();
+      renderClassInfo();
 
       /* 최근 소식 (blog.json 은 GitHub Actions 가 RSS 로 갱신) */
       const yr = document.getElementById('copy-year');
