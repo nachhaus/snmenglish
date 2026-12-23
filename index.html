@@ -6,7 +6,7 @@
   <title>SNM English - 단단한 관리, 흔들림 없는 결과</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="180x180" href="/favicon-180.png" />
@@ -68,6 +68,9 @@
       box-shadow: 0 12px 28px rgba(0,33,197,.2), 0 0 12px rgba(255,255,255,0.4) inset;
     }
     .btn-primary:active { transform: translateY(0); }
+
+    .btn-solid { background: var(--brand); color: #fff; box-shadow: 0 4px 14px rgba(0,33,197,.2); }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,33,197,.28); }
 
     .btn-outline { 
       border: 1.5px solid rgba(255,255,255,.8); color: #fff; background: rgba(255,255,255,.05); 
@@ -170,10 +173,6 @@
     .sys-img { width: 100%; aspect-ratio: 4/3; border: 1px solid var(--border); border-radius: 8px; object-fit: cover; cursor: zoom-in; transition: transform 400ms var(--curve), opacity 300ms ease; }
     .sys-img:hover { transform: translateY(-2px); opacity: 0.9; box-shadow: 0 8px 16px rgba(0,0,0,.08); }
 
-    .edu-ctrl, .sys-ctrl { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; background: #fff; border: 1px solid var(--border); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 16px rgba(0,0,0,.06); color: #475569; transition: all 300ms var(--curve); cursor: pointer; }
-    .edu-ctrl:hover, .sys-ctrl:hover { background: var(--brand); color: #fff; border-color: var(--brand); transform: translateY(-50%) scale(1.05); }
-    .edu-ctrl.left, .sys-ctrl.left { left: -12px; } .edu-ctrl.right, .sys-ctrl.right { right: -12px; }
-
     /* 최근 소식 */
     .news-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
     @media(min-width: 768px) { .news-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -192,7 +191,6 @@
 
     /* 데스크탑 그리드 최적화 (1024px 이상) */
     @media(min-width: 1024px) {
-      .edu-ctrl, .sys-ctrl { display: none; }
       .edu-track, .sys-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; overflow: visible; padding: 12px 0 32px; margin: 0; }
       .edu-card, .sys-card { flex: unset; width: 100%; min-height: 400px; padding: 36px; }
       .edu-grid { grid-template-rows: 1fr 1fr 1fr; gap: 14px; }
@@ -292,8 +290,6 @@
         <p class="section-subtitle scroll-animate">SNM English는 학생에 집중하며 결과에 충실한 수업을 약속합니다.</p>
 
         <div class="edu-rail mt-12">
-          <button class="edu-ctrl left scroll-animate" id="edu-prev" aria-label="이전">←</button>
-          <button class="edu-ctrl right scroll-animate" id="edu-next" aria-label="다음">→</button>
 
           <div id="edu-track" class="edu-track">
             <article class="edu-card wm wm-philo scroll-animate stagger-item">
@@ -318,7 +314,7 @@
 
             <article class="edu-card wm wm-vocab scroll-animate stagger-item">
               <div class="edu-head"><span class="edu-eyebrow">Vocabulary</span><h3>어휘 시스템</h3></div>
-              <p class="edu-note">Classcard 기반, 장기기억 최적화</p>
+              <p class="edu-note">클래스카드 기반, 장기기억 최적화</p>
               <div class="edu-grid">
                 <div class="edu-item"><h4>드릴</h4><p class="text-slate-600 text-[14px]">반복 인출로 체화</p></div>
                 <div class="edu-item"><h4>테스트</h4><p class="text-slate-600 text-[14px]">정기 평가로 공백 최소화</p></div>
@@ -372,8 +368,6 @@
         <h2 class="section-title scroll-animate">체계적인 관리 시스템</h2>
         
         <div class="sys-rail mt-12">
-          <button class="sys-ctrl left scroll-animate" id="sys-prev" aria-label="이전">←</button>
-          <button class="sys-ctrl right scroll-animate" id="sys-next" aria-label="다음">→</button>
 
           <div id="sys-track" class="sys-track">
             <article class="sys-card scroll-animate stagger-item">
@@ -442,7 +436,7 @@
                 <label for="message" class="block text-sm font-bold text-slate-700 mb-1.5">문의 내용</label>
                 <textarea id="message" name="message" rows="4" class="block w-full p-4 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[var(--brand)] focus:border-transparent transition-all outline-none resize-none"></textarea>
               </div>
-              <button type="submit" id="submit-btn" class="w-full btn btn-primary !h-12 !text-[16px] !mt-4">상담 예약하기</button>
+              <button type="submit" id="submit-btn" class="w-full btn btn-solid !h-12 !text-[16px] !mt-4">상담 예약하기</button>
             </form>
             <div id="form-success">상담 예약이 접수되었습니다.<br>빠른 시일 내에 연락드리겠습니다.</div>
           </div>
@@ -452,7 +446,7 @@
             <div class="relative w-full h-[340px] rounded-2xl shadow-[0_8px_30px_rgba(15,23,42,0.04)] border border-[var(--border)] overflow-hidden bg-white group">
               <img src="/img/p8GQoow.png" alt="SNM English 약도" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"/>
               <div class="absolute top-[68%] left-[42%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[var(--brand)] rounded-full border-[3px] border-white shadow-[0_0_16px_rgba(28,41,192,0.8)] z-10"></div>
-              <div class="absolute top-[68%] left-[42%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[var(--brand)] rounded-full animate-ping opacity-75"></div>
+              <div class="absolute top-[68%] left-[42%] -translate-x-1/2 -translate-y-1/2"><div class="w-4 h-4 bg-[var(--brand)] rounded-full animate-ping opacity-75"></div></div>
             </div>
             <div class="mt-6 text-slate-700 bg-white p-6 md:p-8 rounded-2xl shadow-[0_4px_20px_rgba(15,23,42,0.02)] border border-[var(--border)]">
               <div class="flex items-center gap-3 mb-3">
@@ -476,7 +470,7 @@
       <img src="/img/KjlZGfN.png" alt="SNM English 푸터 로고" class="h-10 mx-auto mb-8 opacity-90"/>
       <div class="text-slate-400 space-y-2 text-[15px]">
         <p class="font-bold text-slate-200">SNM English</p>
-        <p>서울특별시 송파구 송파대로 345, 헬리오시티 상가B동 2층</p>
+        <p>서울특별시 송파구 송파대로 345, <span class="inline-block">헬리오시티 상가B동 2층</span></p>
         <p>상담문의: <a href="tel:0264026768" class="hover:text-white transition-colors">02 6402 6768</a></p>
       </div>
       <p class="text-slate-500 text-sm mt-10 font-medium tracking-wide">&copy; <span id="copy-year">2026</span> SNM English. All Rights Reserved.</p>
@@ -579,17 +573,6 @@
           setTimeout(() => document.getElementById(t).classList.add('active'), 10);
         });
       });
-
-      /* Rail Scrollers (Edu & Sys) */
-      const setupRail = (trackId, prevId, nextId) => {
-        const track = document.getElementById(trackId);
-        if(!track) return;
-        const scrollAmt = () => window.innerWidth < 1024 ? window.innerWidth * 0.8 : 400;
-        document.getElementById(prevId).addEventListener('click', () => track.scrollBy({left: -scrollAmt(), behavior: 'smooth'}));
-        document.getElementById(nextId).addEventListener('click', () => track.scrollBy({left: scrollAmt(), behavior: 'smooth'}));
-      };
-      setupRail('edu-track', 'edu-prev', 'edu-next');
-      setupRail('sys-track', 'sys-prev', 'sys-next');
 
       /* Lightbox */
       const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
