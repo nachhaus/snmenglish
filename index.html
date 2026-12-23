@@ -199,12 +199,12 @@
     }
 
     /* TIMETABLE (데이터는 아래 script 의 CLASSES 한 곳) */
-    .tt { --hour: 64px; --rail: 56px; --head: 44px; background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; box-shadow: 0 8px 30px rgba(15,23,42,.03); }
+    .tt { --hour: 64px; --rail: 56px; --head: 44px; background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; overflow-y: hidden; box-shadow: 0 8px 30px rgba(15,23,42,.03); }
     .tt-grid { display: grid; grid-template-columns: var(--rail) repeat(7, minmax(136px, 1fr)); }
     .tt-rail { position: sticky; left: 0; z-index: 3; background: #fff; }
     .tt-head { height: var(--head); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #1e293b; border-bottom: 1px solid var(--border); }
     .tt-head.weekend { color: var(--brand); }
-    .tt-body { position: relative; height: calc(var(--hour) * 7 + 16px); background-image: linear-gradient(to bottom, #f1f5f9 1px, transparent 1px); background-size: 100% var(--hour); background-position: 0 8px; }
+    .tt-body { position: relative; height: calc(var(--hour) * 7 + 20px); background-image: linear-gradient(to bottom, #f1f5f9 1px, transparent 1px); background-size: 100% var(--hour); background-position: 0 8px; }
     .tt-rail .tt-body { background-image: none; }
     .tt-hour { position: absolute; right: 10px; transform: translateY(-50%); font-size: 12px; font-weight: 600; color: #94a3b8; }
     .tt-block { position: absolute; padding: 0 3px 3px; }
