@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SNM English | 송파 헬리오시티 영어</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -228,12 +227,20 @@
     .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 12px; box-shadow: 0 24px 48px rgba(0,0,0,.4); transform: scale(0.95); transition: transform 400ms var(--curve); }
     .lightbox.open img { transform: scale(1); }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .hero { animation: none; }
+      .scroll-animate { opacity: 1; transform: none; filter: none; transition: none; }
+    }
+
     ::-webkit-scrollbar { height: 6px; width: 6px; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
     ::-webkit-scrollbar-track { background: transparent; }
 
     #form-success { display: none; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 16px; border-radius: 10px; text-align: center; font-weight: 700; margin-top: 16px; }
   </style>
+  <link rel="stylesheet" href="/tailwind.css" />
+  <noscript><style>.scroll-animate { opacity: 1; transform: none; filter: none; } #hero-img { opacity: 1 !important; }</style></noscript>
 </head>
 <body>
 
@@ -253,7 +260,7 @@
           <span class="hidden md:inline">HW Manager</span><span class="md:hidden">HW</span>
         </a>
         <a href="#contact" class="hidden md:inline-flex btn btn-primary ml-3">상담 예약</a>
-        <button id="mobile-menu-button" class="md:hidden text-slate-700 ml-2 p-2" aria-label="모바일 메뉴">
+        <button id="mobile-menu-button" class="md:hidden text-slate-700 ml-2 p-2" aria-label="메뉴" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-7 6h7"/></svg>
         </button>
       </div>
@@ -501,8 +508,13 @@
       /* Mobile menu toggle */
       const mobileBtn = document.getElementById('mobile-menu-button');
       const mobileMenu = document.getElementById('mobile-menu');
-      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-      document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+      const setMenu = open => {
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      };
+      mobileBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+      document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false); });
+      document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
       /* 양방향 스크롤 애니메이션 옵저버 (리셋 로직 포함) */
       const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -40px 0px" };
@@ -580,6 +592,7 @@
         img.addEventListener('click', () => { lbImg.src = img.src; lb.classList.add('open'); });
       });
       lb.addEventListener('click', () => lb.classList.remove('open'));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('open'); setMenu(false); } });
 
       /* Back to top */
       const back = document.getElementById('back-to-top');
@@ -693,10 +706,10 @@
               form.style.display = 'none';
               formSuccess.style.display = 'block';
             } else {
-              alert('오류가 발생했습니다. 다시 시도해주세요.');
+              alert('접수되지 않았습니다. 02 6402 6768로 전화 주세요.');
             }
           } catch (error) {
-            alert('네트워크 오류가 발생했습니다.');
+            alert('인터넷 연결을 확인하고 다시 눌러 주세요.');
           } finally {
             submitBtn.textContent = originalText;
             submitBtn.style.opacity = '1';
